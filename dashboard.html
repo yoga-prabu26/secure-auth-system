@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2 id="welcome"></h2>
+
+<button onclick="loadProtected()">Access Protected API</button>
+<button onclick="logout()">Logout</button>
+
+<p id="result"></p>
+
+<script>
+const token = localStorage.getItem("token");
+const username = localStorage.getItem("username");
+
+if (!token) {
+    window.location.href = "/login";
+}
+
+document.getElementById("welcome").innerText =
+    "Welcome, " + username;
+
+async function loadProtected() {
+    const response = await fetch("/protected", {
+        headers: {
+            "Authorization": "Bearer " + token
+        }
+    });
+
+    const result = await response.json();
+    document.getElementById("result").innerText = result.message || result.msg;
+}
+
+function logout() {
+    localStorage.clear();
+    window.location.href = "/login";
+}
+</script>
+
+</body>
+</html>
